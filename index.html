@@ -2,78 +2,140 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Acordes de Luz</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Light Waves · música, acordes y luz</title>
+<meta name="description" content="Light Waves: carga una canción y conviértela en sintetizador, acordes, melodía, batería y luz. Graba videos verticales para reels.">
+<meta name="author" content="Vibarachokit (Ibar Araya) · Estudio Creativo Vibarachokit">
+<meta name="theme-color" content="#07060d">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Light Waves">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#07080c;--panel:#0f1118;--line:#232736;--tx:#e9ecf5;--mut:#8b91a6;--ac:#ffb347}
-*{box-sizing:border-box}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,Segoe UI,Roboto,sans-serif}
-.app{display:grid;grid-template-columns:400px 1fr;height:100vh}
-aside{background:var(--panel);border-right:1px solid var(--line);padding:20px;overflow:auto;display:flex;flex-direction:column;gap:16px}
-h1{font-size:20px;margin:0;letter-spacing:.3px}
-h1 span{color:var(--ac)}
+/* Light Waves · Creado por Vibarachokit (Ibar Araya) · Estudio Creativo Vibarachokit */
+:root{--bg:#07060d;--panel:#100d1c;--line:#2a2540;--line2:#3c3560;--tx:#eeeaf8;--mut:#9690b0;--ac:#ffb347;--ac2:#38d8ff;--vi:#a35cff;
+  --glass:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015));
+  --safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;color:var(--tx);font:14px/1.45 "Exo 2",system-ui,Segoe UI,Roboto,sans-serif;
+  background:radial-gradient(900px 600px at 0% 0%,#2a1446 0%,transparent 60%),radial-gradient(900px 700px at 100% 100%,#082a3a 0%,transparent 60%),var(--bg)}
+[hidden]{display:none!important}
+.app{display:grid;grid-template-columns:410px 1fr;height:100vh;height:100dvh}
+aside{background:var(--glass),rgba(16,13,28,.9);border-right:1px solid var(--line);padding:18px 18px calc(18px + var(--safe-b));overflow:auto;display:flex;flex-direction:column;gap:14px;backdrop-filter:blur(12px)}
+.brand{display:grid;gap:4px;text-align:center}
+.brand img{width:100%;height:auto;filter:drop-shadow(0 6px 24px rgba(163,92,255,.35))}
+.brand .tag{font-size:11px;letter-spacing:.42em;color:var(--mut);text-transform:uppercase}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .sub{color:var(--mut);margin:2px 0 0;font-size:13px}
-h2{font-size:11px;text-transform:uppercase;letter-spacing:1.4px;color:var(--mut);margin:0 0 8px;font-weight:600}
-#drop{border:1.5px dashed #3a4058;border-radius:14px;padding:18px;text-align:center;cursor:pointer;transition:.15s}
-#drop:hover,#drop.over{border-color:var(--ac);background:#161922}
-#drop b{display:block;font-size:15px;margin-bottom:2px}
+.sec{background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:18px;padding:12px 14px}
+h2{font-size:12px;text-transform:uppercase;letter-spacing:1.4px;color:#cfc8ea;margin:0 0 10px;font-weight:700;display:flex;align-items:center;gap:10px}
+h2 img{width:34px;height:34px;border-radius:10px;flex:none}
+#drop{display:flex;align-items:center;gap:12px;border:1.5px dashed #4a3f78;border-radius:16px;padding:12px 14px;cursor:pointer;transition:.15s;text-align:left;background:rgba(255,255,255,.02)}
+#drop img{width:58px;height:58px;border-radius:14px;flex:none}
+#drop:hover,#drop.over{border-color:var(--ac);background:rgba(255,179,71,.07);box-shadow:0 0 24px rgba(255,179,71,.18)}
+#drop b{display:block;font-size:16px;margin-bottom:2px}
 #drop small{color:var(--mut)}
-#status{color:var(--mut);font-size:13px;min-height:19px}
-#bar{height:4px;background:#1b1e2a;border-radius:4px;overflow:hidden;margin-top:6px;visibility:hidden}
-#bar i{display:block;height:100%;width:0;background:var(--ac)}
+#status{color:var(--mut);font-size:13px;min-height:19px;margin-top:8px}
+#bar{height:5px;background:#1b1830;border-radius:4px;overflow:hidden;margin-top:8px;visibility:hidden}
+#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),#ff5fd2,var(--ac2));box-shadow:0 0 12px var(--ac)}
 .row{display:flex;gap:10px;align-items:center}
-button{font:inherit;color:var(--tx);background:#1a1d29;border:1px solid var(--line);border-radius:10px;padding:9px 14px;cursor:pointer}
-button:hover:not(:disabled){border-color:#4a516b}
+button{font:inherit;color:var(--tx);background:var(--glass),#1b1730;border:1px solid var(--line2);border-radius:12px;padding:9px 14px;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+button:hover:not(:disabled){border-color:#6a5cab;box-shadow:0 0 14px rgba(163,92,255,.25)}
 button:disabled{opacity:.4;cursor:default}
-button.pri{background:var(--ac);color:#1a1205;border-color:var(--ac);font-weight:700;min-width:104px}
-button.rec.on{background:#e5484d;border-color:#e5484d;color:#fff}
-input[type=range]{flex:1;accent-color:var(--ac);min-width:0}
+.ibtn{display:inline-flex;align-items:center;gap:8px;font-weight:700}
+.ibtn img{width:30px;height:30px;border-radius:9px}
+button.pri{background:linear-gradient(135deg,#ffcf6e,#ff9a2e);color:#1a1205;border-color:transparent;min-width:128px;box-shadow:0 0 22px rgba(255,170,60,.4)}
+button.pri img{filter:saturate(1.2)}
+button.rec.on{background:#e5484d;border-color:#e5484d;color:#fff;box-shadow:0 0 18px #e5484d88}
+.transport{display:grid;grid-template-columns:auto auto 1fr;gap:10px;align-items:center}
+.transport .seekrow{grid-column:1/-1;display:flex;gap:10px;align-items:center}
+input[type=range]{flex:1;accent-color:var(--ac);min-width:0;height:26px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:#151823;cursor:pointer;font-size:13px;user-select:none}
-.chip.on{border-color:var(--ac);color:var(--ac);background:#221a0c}
+.chip{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:#151227;cursor:pointer;font-size:13px;user-select:none;transition:.15s}
+.chip:hover{border-color:var(--line2)}
+.chip.on{border-color:var(--ac);color:#ffd79a;background:rgba(255,179,71,.12);box-shadow:0 0 12px rgba(255,179,71,.2)}
 #prog{max-height:150px;overflow:auto;padding:2px}
-#prog .chip{border-radius:8px;font-weight:600}
-#prog .chip.cur{background:var(--ac);color:#1a1205;border-color:var(--ac)}
-label.l{width:96px;color:var(--mut);font-size:13px;flex:none}
-select{font:inherit;color:var(--tx);background:#151823;border:1px solid var(--line);border-radius:8px;padding:6px 8px;flex:1}
+#prog .chip{border-radius:9px;font-weight:700}
+#prog .chip.cur{background:linear-gradient(135deg,#ffcf6e,#ff9a2e);color:#1a1205;border-color:transparent;box-shadow:0 0 14px rgba(255,170,60,.5)}
+label.l{width:104px;color:var(--mut);font-size:13px;flex:none}
+select{font:inherit;color:var(--tx);background:#151227;border:1px solid var(--line);border-radius:10px;padding:7px 8px;flex:1;min-width:0;color-scheme:dark}
 #time{font-variant-numeric:tabular-nums;color:var(--mut);font-size:12px;width:84px;text-align:right;flex:none}
 .hint{color:var(--mut);font-size:12px;margin:6px 0 0}
 .mt{margin-top:8px}
 .ck{accent-color:var(--ac);width:18px;height:18px;flex:none}
-main{display:flex;align-items:center;justify-content:center;padding:18px;min-width:0;min-height:0}
-canvas{height:100%;max-width:100%;aspect-ratio:9/16;border-radius:22px;border:1px solid var(--line);background:#000;object-fit:contain}
-@media(max-width:860px){.app{grid-template-columns:1fr;height:auto}main{height:90vh}aside{border-right:0}}
+/* Mis canciones */
+#songs{display:flex;flex-direction:column;gap:6px}
+.song{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:#141126;cursor:pointer}
+.song:hover{border-color:var(--line2)}
+.song span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.song small{color:var(--mut);font-size:11px;flex:none}
+.song button{padding:2px 8px;border-radius:8px;background:none;border-color:transparent;color:var(--mut)}
+/* Créditos */
+.credit{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--mut);font-size:12.5px;line-height:1.35}
+.credit img{width:44px;height:44px;border-radius:50%;flex:none}
+.credit b{display:block;color:var(--tx);font-size:14px}
+main{display:flex;align-items:center;justify-content:center;padding:18px;min-width:0;min-height:0;position:relative}
+canvas{height:100%;max-width:100%;aspect-ratio:9/16;border-radius:24px;border:1px solid var(--line2);background:#000;object-fit:contain;cursor:pointer;
+  box-shadow:0 30px 80px #000a,0 0 40px rgba(163,92,255,.18),0 0 70px rgba(56,216,255,.1)}
+.tapHint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--mut);background:#0009;padding:4px 10px;border-radius:99px;pointer-events:none}
+dialog{border:0;padding:0;background:transparent;color:var(--tx);width:min(520px,94vw)}
+dialog::backdrop{background:#000a;backdrop-filter:blur(3px)}
+.dlg{background:linear-gradient(180deg,#1b1630,#0e0b1a);border:1px solid var(--line2);border-radius:20px;padding:18px;max-height:86dvh;overflow:auto}
+.dlg h3{margin:0;font-size:20px;color:#ffd79a}
+.dlg ol{padding-left:20px;line-height:1.6}
+.vb{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:14px;padding:14px;border-radius:16px;border:1px solid var(--line);text-align:center;color:var(--mut);font-size:12.5px}
+.vb .plate{background:#fafaf8;border-radius:14px;padding:10px 16px;width:min(220px,70%)}
+.vb .plate img{width:100%;display:block}
+.vb b{color:var(--tx);font-size:16px}
+@media(max-width:860px){
+  .app{grid-template-columns:1fr;height:auto}
+  main{order:-1;height:72vh;height:72dvh;padding:calc(10px + var(--safe-t)) 10px 10px}
+  aside{border-right:0;padding:12px 12px calc(20px + var(--safe-b))}
+  .brand{display:none}
+  canvas{border-radius:18px}
+}
+@media(max-width:860px) and (max-height:700px){ main{height:62vh;height:62dvh} }
+
 </style>
 </head>
 <body>
 <div class="app">
 <aside>
-  <div><h1>Acordes de <span>Luz</span></h1><p class="sub">Carga una canción y conviértela en sintetizador y luz.</p></div>
+  <div class="brand"><h1 class="sr">Light Waves</h1><img src="assets/logo.webp" alt="Light Waves" width="900" height="288"><span class="tag">Música · Acordes · Luz</span>
+    <p class="sub">Carga una canción y conviértela en sintetizador y luz.</p></div>
 
   <div>
-    <div id="drop"><b>Cargar canción (MP3)</b><small>Haz clic o arrastra el archivo aquí · también WAV, M4A, OGG</small></div>
+    <div id="drop" role="button" tabindex="0"><img src="assets/ic/cargar.webp" alt=""><span><b>Cargar canción</b><small>Toca o arrastra un MP3 aquí · también WAV, M4A, OGG</small></span></div>
     <input id="file" type="file" accept="audio/*,.mp3" hidden>
     <div id="bar"><i></i></div>
     <div id="status">El análisis se hace en tu navegador; el archivo no se sube a ningún servidor.</div>
   </div>
 
   <div>
-    <div class="row"><button id="play" class="pri" disabled>▶ Reproducir</button><input id="seek" type="range" min="0" max="1000" value="0" disabled><span id="time">0:00 / 0:00</span></div>
+    <div class="transport"><button id="play" class="pri ibtn" disabled><img src="assets/ic/reproducir.webp" alt=""><span>Reproducir</span></button><button id="stopBtn" class="ibtn" disabled title="Detener y volver al inicio"><img src="assets/ic/detener.webp" alt=""><span>Detener</span></button><span></span>
+      <div class="seekrow"><input id="seek" type="range" min="0" max="1000" value="0" disabled aria-label="Posición"><span id="time">0:00 / 0:00</span></div></div>
   </div>
 
-  <div><h2>Progresión detectada</h2><div id="prog" class="chips"><span class="hint" style="margin:0">Aún no hay canción.</span></div>
+  <div class="sec" id="songsSec" hidden><h2><img src="assets/ic/canciones.webp" alt="">Mis canciones</h2><div id="songs"></div><p class="hint">Se guardan en este dispositivo para volver a abrirlas sin buscarlas.</p></div>
+
+  <div class="sec"><h2><img src="assets/ic/acordes.webp" alt="">Progresión detectada</h2><div id="prog" class="chips"><span class="hint" style="margin:0">Aún no hay canción.</span></div>
     <p class="hint">Clic: saltar a ese acorde · Doble clic: corregirlo (ej. Am7, F/A, Bbmaj7, - para silencio)</p></div>
 
-  <div><h2>Detección</h2>
+  <div class="sec"><h2><img src="assets/ic/ajustes.webp" alt="">Detección</h2>
     <div class="row"><label class="l">Acordes</label><select id="detail"><option value="1">Con séptimas y sus4</option><option value="0">Simples (mayor / menor)</option></select></div>
     <div class="row" style="margin-top:8px"><label class="l">Cambios</label><input id="pen" type="range" min="0.08" max="0.7" step="0.02" value="0.3" style="direction:rtl"></div>
     <p class="hint">Cambios: izquierda = menos acordes, más estables · derecha = más acordes.</p></div>
 
-  <div><h2>Sonido</h2><div id="sounds" class="chips"></div>
+  <div class="sec"><h2><img src="assets/ic/sinte.webp" alt="">Sintetizador</h2><div id="sounds" class="chips"></div>
     <div class="row" style="margin-top:10px"><label class="l">Sintetizador</label><input id="vSynth" type="range" min="0" max="1" step="0.01" value="0.9"></div>
     <div class="row"><label class="l">Canción original</label><input id="vOrig" type="range" min="0" max="1" step="0.01" value="0"></div></div>
 
-  <div><h2>Melodía y solos</h2>
+  <div class="sec"><h2><img src="assets/ic/melodia.webp" alt="">Melodía y solos</h2>
     <div class="row"><label class="l">Activar</label><input id="melOn" type="checkbox" checked style="accent-color:var(--ac);width:18px;height:18px"><span id="melInfo" class="hint" style="margin:0">Se detecta al cargar la canción.</span></div>
     <div class="row" style="margin-top:8px"><label class="l">Instrumento</label><select id="melSound"></select></div>
     <div class="row" style="margin-top:8px"><label class="l">Octava</label><select id="melOct"><option value="-1">Una octava abajo</option><option value="0" selected>Original</option><option value="1">Una octava arriba</option></select></div>
@@ -81,7 +143,7 @@ canvas{height:100%;max-width:100%;aspect-ratio:9/16;border-radius:22px;border:1p
     <div class="row"><label class="l">Sensibilidad</label><input id="melThr" type="range" min="0.1" max="0.9" step="0.02" value="0.5" style="direction:rtl"></div>
     <p class="hint">Sigue la línea más destacada: un punteo de guitarra, un piano o la voz. Sensibilidad: derecha = más notas, izquierda = solo las más claras.</p></div>
 
-  <div><h2>Arpegiador</h2>
+  <div class="sec"><h2><img src="assets/ic/instrumento.webp" alt="">Arpegiador</h2>
     <div class="row"><label class="l">Activar</label><input id="arpOn" type="checkbox" checked class="ck"></div>
     <div class="row mt"><label class="l">Patrón</label><select id="arpMode"><option value="up">Ascendente</option><option value="down">Descendente</option><option value="updown" selected>Sube y baja</option><option value="pedal">Pedal grave</option><option value="random">Aleatorio</option></select></div>
     <div class="row mt"><label class="l">Velocidad</label><select id="arpRate"><option value="1">Negras (1/4)</option><option value="2">Corcheas (1/8)</option><option value="3">Tresillos (1/8T)</option><option value="4" selected>Semicorcheas (1/16)</option></select></div>
@@ -91,7 +153,7 @@ canvas{height:100%;max-width:100%;aspect-ratio:9/16;border-radius:22px;border:1p
     <div class="row"><label class="l">Acorde de fondo</label><input id="arpPad" type="range" min="0" max="1" step="0.01" value="0.35"></div>
     <p class="hint">Reparte las notas de cada acorde al ritmo detectado. El bajo se mantiene; "Acorde de fondo" deja el resto del acorde sostenido debajo.</p></div>
 
-  <div><h2>Batería</h2>
+  <div class="sec"><h2><img src="assets/ic/visual.webp" alt="">Batería</h2>
     <div class="row"><label class="l">Estilo</label><select id="drStyle"><option value="off">Apagada</option><option value="auto">Seguir la canción (detectada)</option></select></div>
     <div class="row mt"><label class="l">Volumen</label><input id="vDrum" type="range" min="0" max="1" step="0.01" value="0.8"></div>
     <div class="row mt"><label class="l">Rellenos</label><input id="drFill" type="checkbox" checked class="ck"><span class="hint" style="margin:0">Redoble cada 8 compases y platillo al iniciar la frase</span></div>
@@ -99,14 +161,30 @@ canvas{height:100%;max-width:100%;aspect-ratio:9/16;border-radius:22px;border:1p
     <div class="row mt"><label class="l">Sensibilidad</label><input id="drThr" type="range" min="0.15" max="0.8" step="0.01" value="0.42" style="direction:rtl"></div>
     <p class="hint">Los estilos tocan un patrón al tempo detectado; si el bombo cae corrido, cambia "Inicio del compás". "Seguir la canción" intenta copiar bombo, caja y platillos de la grabación (Sensibilidad solo afecta a ese modo).</p></div>
 
-  <div><h2>Tema visual</h2><div id="themes" class="chips"></div></div>
+  <div class="sec"><h2><img src="assets/ic/luces.webp" alt="">Efectos de luz</h2><div id="themes" class="chips"></div>
+    <div class="row" style="margin-top:12px"><label class="l" style="display:flex;align-items:center;gap:6px"><img src="assets/ic/intensidad.webp" alt="" style="width:26px;height:26px;border-radius:7px">Intensidad</label><input id="glow" type="range" min="0.3" max="1.8" step="0.05" value="1" aria-label="Intensidad de la luz"></div></div>
 
-  <div><h2>Exportar</h2>
-    <div class="row"><button id="rec" class="rec" disabled>● Grabar video</button><button id="wav" disabled>Descargar audio (WAV)</button></div>
+  <div class="sec"><h2><img src="assets/ic/reel.webp" alt="">Modo reel · exportar</h2>
+    <div class="row" style="flex-wrap:wrap"><button id="rec" class="rec ibtn" disabled><img src="assets/ic/reel.webp" alt=""><span>● Grabar video</span></button><button id="wav" disabled>Descargar audio (WAV)</button></div>
     <p class="hint">El video (1080×1920, 30 fps) se graba en tiempo real: la canción se reproduce completa y al terminar se descarga. Mantén esta pestaña visible mientras graba.</p></div>
+
+  <div class="row" style="flex-wrap:wrap"><button id="installBtn" class="pri" hidden style="flex:1">📲 Instalar Light Waves</button><button id="helpBtn" class="ibtn" style="flex:1"><img src="assets/ic/config.webp" alt=""><span>Ayuda y créditos</span></button></div>
+  <p class="hint" id="iosHint" hidden>📲 En iPhone: toca Compartir → “Agregar a inicio” para instalarla.</p>
+  <div class="credit"><img src="assets/vb-badge.webp" alt="Logo Estudio Creativo Vibarachokit"><span>Creado por<b>Vibarachokit (Ibar Araya)</b>Estudio Creativo Vibarachokit</span></div>
 </aside>
-<main><canvas id="cv" width="1080" height="1920"></canvas></main>
+<main><canvas id="cv" width="1080" height="1920" title="Toca para reproducir o pausar"></canvas></main>
 </div>
+<dialog id="help"><div class="dlg">
+  <div class="row" style="justify-content:space-between"><h3>Cómo usar Light Waves</h3><button id="helpClose" aria-label="Cerrar">✕</button></div>
+  <ol>
+    <li><b>Carga una canción</b> (MP3, WAV, M4A u OGG). Se analiza en tu dispositivo: no se sube a ningún servidor.</li>
+    <li>Light Waves detecta <b>acordes, tempo, melodía y batería</b> y los convierte en sintetizador y luz.</li>
+    <li>Elige el sonido, el arpegiador, la batería y el <b>efecto de luz</b>. Toca un acorde para saltar ahí; doble toque para corregirlo.</li>
+    <li><b>Modo reel:</b> graba un video vertical 1080×1920 listo para redes, o descarga solo el audio en WAV.</li>
+  </ol>
+  <p class="hint">Atajo: Espacio = reproducir / pausar. En el celular, toca el video para reproducir o pausar.</p>
+  <div class="vb"><span class="plate"><img src="assets/vb-full.webp" alt="Logo Vibarachokit Estudio Creativo"></span>Creado por<b>Vibarachokit (Ibar Araya)</b>Estudio Creativo Vibarachokit</div>
+</div></dialog>
 
 <script>
 'use strict';
@@ -122,6 +200,7 @@ const TYPES={
 const GLIDE=0.4;
 const S={buffer:null,name:'',dur:0,an:null,chords:[],melody:[],arp:[],drums:[],drumLanes:[],theme:'eclipse',sound:'calido',playing:false,offset:0,t0:0,flats:false};
 
+/* Light Waves · Creado por Vibarachokit (Ibar Araya) · Estudio Creativo Vibarachokit */
 /* ============================ ANÁLISIS ============================ */
 function makeFFT(n){
   const lg=Math.log2(n),rev=new Uint32Array(n);
@@ -581,7 +660,7 @@ async function exportWav(){
     wr(0,'RIFF');dv.setUint32(4,36+n*4,true);wr(8,'WAVEfmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,2,true);
     dv.setUint32(24,sr,true);dv.setUint32(28,sr*4,true);dv.setUint16(32,4,true);dv.setUint16(34,16,true);wr(36,'data');dv.setUint32(40,n*4,true);
     for(let i=0,o=44;i<n;i++,o+=4){dv.setInt16(o,clamp(L[i],-1,1)*32767,true);dv.setInt16(o+2,clamp(R[i],-1,1)*32767,true)}
-    download(new Blob([dv],{type:'audio/wav'}),S.name+' - acordes de luz.wav');status('Audio descargado.');
+    download(new Blob([dv],{type:'audio/wav'}),S.name+' - Light Waves.wav');status('Audio descargado.');
   }catch(err){status('No se pudo generar el audio: '+err.message)}
   btn.disabled=false;
 }
@@ -594,7 +673,7 @@ function toggleRec(){
   const stream=new MediaStream([...cv.captureStream(30).getVideoTracks(),...recDest.stream.getAudioTracks()]),chunks=[];
   rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:8e6});
   rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
-  rec.onstop=()=>{rec=null;pause();download(new Blob(chunks,{type:mime.split(';')[0]}),S.name+' - acordes de luz.'+(mime.startsWith('video/mp4')?'mp4':'webm'));status('Video descargado.');syncUI()};
+  rec.onstop=()=>{rec=null;pause();download(new Blob(chunks,{type:mime.split(';')[0]}),S.name+' - Light Waves.'+(mime.startsWith('video/mp4')?'mp4':'webm'));status('Video descargado.');syncUI()};
   pause();S.offset=0;rec.start(1000);play();status('Grabando… se descargará al terminar la canción (o al detener).');syncUI();
 }
 
@@ -693,6 +772,7 @@ const noteName=m=>(S.flats?NOTE_F:NOTE_S)[m%12]+(Math.floor(m/12)-1);
 const fmt=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
 function pitchAt(i,v,t){const c=S.chords[i],p=S.chords[i-1];
   if(p&&p.notes&&t<c.start+GLIDE){let u=clamp((t-c.start)/GLIDE,0,1);u=u*u*(3-2*u);return p.notes[v]+(c.notes[v]-p.notes[v])*u}return c.notes[v]}
+let GLOW=1;const LOGO=new Image();LOGO.src='assets/logo.webp';
 let lvl=0,parts=[],lastT=performance.now(),curIdx=-1,pulse=0,flash=0,lastNow=0;
 const lowerIdx=(A,t)=>{let lo=0,hi=A.length;while(lo<hi){const m=(lo+hi)>>1;if(A[m].t<t)lo=m+1;else hi=m}return lo};
 function chordIndexAt(t){const c=S.chords;let lo=0,hi=c.length-1;while(lo<hi){const m=(lo+hi+1)>>1;if(c[m].start<=t)lo=m;else hi=m-1}return c.length?lo:-1}
@@ -703,7 +783,7 @@ function draw(){
   let now=has?pos():0;
   if(S.playing&&now>=S.dur-.02){pause();S.offset=S.dur;if(rec)rec.stop()}
   const an=S.an,target=has&&S.playing?an.rms[Math.min(an.rms.length-1,Math.floor(now*an.fps))]||0:0;
-  lvl+=(target-lvl)*.18;pulse*=Math.exp(-dt*7);flash*=Math.exp(-dt*9);
+  lvl+=(target*GLOW-lvl)*.18;pulse*=Math.exp(-dt*7);flash*=Math.exp(-dt*9);
   const crossing=S.playing&&now>lastNow&&now-lastNow<.5;
   LB=S.drums.length?1500:1640;
   g.globalCompositeOperation='source-over';g.globalAlpha=1;g.shadowBlur=0;
@@ -714,8 +794,10 @@ function draw(){
   g.fillStyle=vg;g.fillRect(0,0,W,H);
   g.textAlign='center';g.textBaseline='alphabetic';
   if(!has){
-    g.fillStyle='#fff';g.font='800 104px system-ui,Segoe UI,sans-serif';g.shadowColor=T.cols[2];g.shadowBlur=40;g.fillText('Acordes de Luz',W/2,300);g.shadowBlur=0;
-    g.fillStyle='rgba(255,255,255,.6)';g.font='500 38px system-ui,Segoe UI,sans-serif';g.fillText(S.buffer?'Analizando…':'Carga un MP3 para comenzar',W/2,372);
+    if(LOGO.complete&&LOGO.naturalWidth){const lw=940,lh=lw*LOGO.naturalHeight/LOGO.naturalWidth;g.drawImage(LOGO,(W-lw)/2,150,lw,lh)}
+    g.fillStyle='rgba(255,255,255,.75)';g.font='600 30px "Exo 2",system-ui,sans-serif';g.fillText('MÚSICA  ·  ACORDES  ·  LUZ',W/2,490);
+    g.fillStyle='rgba(255,255,255,.6)';g.font='500 38px "Exo 2",system-ui,sans-serif';g.fillText(S.buffer?'Analizando…':'Carga una canción para comenzar',W/2,1760);
+    g.fillStyle='rgba(255,255,255,.45)';g.font='500 26px "Exo 2",system-ui,sans-serif';g.fillText('Creado por Vibarachokit (Ibar Araya)',W/2,1840);
     requestAnimationFrame(draw);return;
   }
   const ci=chordIndexAt(now),cur=S.chords[ci],tL=now-XP/PPS,tR=now+(W-XP)/PPS;
@@ -810,17 +892,20 @@ function draw(){
   // nombre del acorde
   g.textAlign='center';
   const a=cur?clamp((now-cur.start)/.28,0,1):1,name=cur&&cur.name?cur.name:'·';
-  g.save();g.translate(W/2,300);const sc=1+.14*(1-a)*(1-a);g.scale(sc,sc);
+  g.save();g.translate(W/2,330);const sc=1+.14*(1-a)*(1-a);g.scale(sc,sc);
   g.font='800 176px system-ui,Segoe UI,sans-serif';const tw=g.measureText(name).width;if(tw>900)g.scale(900/tw,900/tw);
   g.shadowColor=T.cols[1];g.shadowBlur=50;g.fillStyle=`rgba(255,255,255,${.4+.6*a})`;g.fillText(name,0,0);g.restore();g.shadowBlur=0;
   g.fillStyle='rgba(255,255,255,.62)';g.font='500 34px system-ui,Segoe UI,sans-serif';
   let title=S.name;while(title.length>4&&g.measureText(title).width>860)title=title.slice(0,-2);if(title!==S.name)title+='…';
-  g.fillText(title,W/2,366);
+  g.fillText(title,W/2,396);
   // progreso
   const bx=110,bw=W-220,by=1790;g.fillStyle='rgba(255,255,255,.16)';g.fillRect(bx,by,bw,5);
   g.fillStyle=T.cols[2];g.fillRect(bx,by,bw*now/S.dur,5);g.beginPath();g.arc(bx+bw*now/S.dur,by+2.5,9,0,7);g.fill();
   g.font='500 28px system-ui,Segoe UI,sans-serif';g.fillStyle='rgba(255,255,255,.6)';g.textAlign='left';g.fillText(fmt(now),bx,by+48);g.textAlign='right';g.fillText(fmt(S.dur),bx+bw,by+48);
 
+  // marca: logo arriba y créditos abajo (también quedan en el video grabado)
+  if(LOGO.complete&&LOGO.naturalWidth){g.globalAlpha=.9;const lw=300,lh=lw*LOGO.naturalHeight/LOGO.naturalWidth;g.drawImage(LOGO,(W-lw)/2,38,lw,lh);g.globalAlpha=1}
+  g.textAlign='center';g.font='500 24px "Exo 2",system-ui,sans-serif';g.fillStyle='rgba(255,255,255,.42)';g.fillText('Light Waves · por Vibarachokit',W/2,1890);
   lastNow=now;
   // sincronizar panel
   if(!seeking)$('#seek').value=1000*now/S.dur;
@@ -835,8 +920,9 @@ function status(t){$('#status').textContent=t}
 function syncUI(){
   const ok=!!S.buffer&&S.chords.length>0;
   $('#play').disabled=!ok;$('#seek').disabled=!ok;$('#rec').disabled=!ok;$('#wav').disabled=!ok||!!rec;
-  $('#play').textContent=S.playing?'❚❚ Pausar':'▶ Reproducir';
-  $('#rec').textContent=rec?'■ Detener grabación':'● Grabar video';$('#rec').classList.toggle('on',!!rec);
+  $('#play').innerHTML=S.playing?'<img src="assets/ic/pausar.webp" alt=""><span>Pausar</span>':'<img src="assets/ic/reproducir.webp" alt=""><span>Reproducir</span>';
+  $('#stopBtn').disabled=!ok;
+  $('#rec').querySelector('span').textContent=rec?'■ Detener grabación':'● Grabar video';$('#rec').classList.toggle('on',!!rec);
 }
 function renderChips(){
   const el=$('#prog');el.innerHTML='';curIdx=-1;
@@ -874,9 +960,10 @@ async function loadBuffer(buf,name){
   status(`${Math.round(S.an.bpm)} BPM · Tonalidad: ${N[k.r]} ${k.minor?'menor':'mayor'} · ${S.chords.filter(c=>c.notes).length} acordes`);
   syncUI();
 }
-async function loadFile(file){
+async function loadFile(file,fromList){
   if(!file)return;ensureCtx();pause();status('Decodificando audio…');
   let buf;try{buf=await ctx.decodeAudioData(await file.arrayBuffer())}catch{status('No se pudo leer ese archivo de audio.');return}
+  if(!fromList)saveSong(file);
   await loadBuffer(buf,file.name.replace(/\.[^.]+$/,''));
 }
 const drop=$('#drop');
@@ -886,6 +973,38 @@ $('#file').onchange=e=>{loadFile(e.target.files[0]);e.target.value=''};
 ['dragleave','drop'].forEach(ev=>addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));
 addEventListener('drop',e=>loadFile(e.dataTransfer.files[0]));
 $('#play').onclick=()=>S.playing?pause():play();
+$('#stopBtn').onclick=()=>{pause();S.offset=0;syncUI()};
+cv.addEventListener('click',()=>{if(S.buffer&&S.chords.length)S.playing?pause():play();else $('#file').click()});
+$('#glow').oninput=e=>{GLOW=+e.target.value;try{localStorage.setItem('lw.glow',GLOW)}catch{}};
+try{const gv=+localStorage.getItem('lw.glow');if(gv){GLOW=gv;$('#glow').value=gv}}catch{}
+$('#drop').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#file').click()}};
+$('#helpBtn').onclick=()=>$('#help').showModal();$('#helpClose').onclick=()=>$('#help').close();
+$('#help').addEventListener('click',e=>{if(e.target.id==='help')e.target.close()});
+/* ---- Mis canciones (IndexedDB) ---- */
+let songDB=null;
+const sdb=()=>songDB||=new Promise((res,rej)=>{const r=indexedDB.open('light-waves',1);r.onupgradeneeded=()=>r.result.createObjectStore('songs',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+const sTx=async(mode,fn)=>{const d=await sdb();return new Promise((res,rej)=>{const tx=d.transaction('songs',mode),st=tx.objectStore('songs');const out=fn(st);tx.oncomplete=()=>res(out&&out.result);tx.onerror=()=>rej(tx.error)})};
+async function listSongs(){try{const all=await sTx('readonly',st=>st.getAll());return (all||[]).sort((a,b)=>b.date-a.date)}catch{return []}}
+async function saveSong(file){
+  try{if(file.size>60e6)return;const data=await file.arrayBuffer(),name=file.name.replace(/\.[^.]+$/,''),id=name+'|'+file.size;
+    await sTx('readwrite',st=>st.put({id,name,size:file.size,type:file.type,date:Date.now(),data}));
+    const all=await listSongs();for(const x of all.slice(8))await sTx('readwrite',st=>st.delete(x.id));renderSongs()}catch{}
+}
+async function renderSongs(){
+  const all=await listSongs(),el=$('#songs');$('#songsSec').hidden=!all.length;el.innerHTML='';
+  for(const x of all){const r=document.createElement('div');r.className='song';
+    const n=document.createElement('span');n.textContent='♪ '+x.name;const sz=document.createElement('small');sz.textContent=(x.size/1e6).toFixed(1)+' MB';
+    const del=document.createElement('button');del.textContent='✕';del.title='Quitar de mis canciones';
+    del.onclick=async e=>{e.stopPropagation();await sTx('readwrite',st=>st.delete(x.id));renderSongs()};
+    r.onclick=()=>loadFile(new File([x.data],x.name+'.mp3',{type:x.type||'audio/mpeg'}),true);
+    r.append(n,sz,del);el.append(r)}
+}
+renderSongs();
+/* ---- Instalación (PWA) ---- */
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('#installBtn').hidden=false});
+$('#installBtn').onclick=async()=>{if(!instEv)return;instEv.prompt();await instEv.userChoice;instEv=null;$('#installBtn').hidden=true};
+if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!navigator.standalone)$('#iosHint').hidden=false;
 let seeking=false;
 $('#seek').oninput=()=>{seeking=true};
 $('#seek').onchange=e=>{seeking=false;seek(e.target.value/1000*S.dur)};
