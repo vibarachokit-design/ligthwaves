@@ -1,6 +1,6 @@
 // Light Waves · funciona sin conexión después de la primera visita
 // Creado por Vibarachokit (Ibar Araya) · Estudio Creativo Vibarachokit
-const CACHE = 'light-waves-v1';
+const CACHE = 'light-waves-v2';
 const ICONS = ['cargar','reproducir','pausar','detener','canciones','acordes','ajustes','sinte','melodia','instrumento','visual','luces','intensidad','config','reel'];
 const CORE = ['./', 'index.html', 'manifest.json', 'assets/logo.webp', 'assets/icon-192.png', 'assets/icon-512.png', 'assets/favicon.png', 'assets/vb-badge.webp', 'assets/vb-full.webp', ...ICONS.map(n => `assets/ic/${n}.webp`)];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
